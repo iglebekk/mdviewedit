@@ -1,23 +1,20 @@
 {
-    "name": ":vendor_slug/:package_slug",
-    "description": ":package_description",
-    "keywords": [
-        ":vendor_name",
-        "laravel",
-        ":package_slug"
-    ],
-    "homepage": "https://github.com/:vendor_slug/:package_slug",
+    "name": "iglebekk/mdviewedit",
+    "description": "Blade components for viewing and editing Markdown in Laravel.",
+    "keywords": ["laravel", "blade", "markdown", "editor"],
+    "homepage": "https://github.com/iglebekk/mdviewedit",
     "license": "MIT",
     "authors": [
         {
-            "name": ":author_name",
-            "email": "author@domain.com",
+            "name": "Anders Iglebekk",
+            "email": "anders@iglebekk.no",
             "role": "Developer"
         }
     ],
     "require": {
-        "php": "^8.4",
+        "php": "^8.3",
         "spatie/laravel-package-tools": "^1.16",
+        "spatie/laravel-markdown": "^2.8",
         "illuminate/contracts": "^11.0||^12.0||^13.0"
     },
     "require-dev": {
@@ -35,14 +32,12 @@
     },
     "autoload": {
         "psr-4": {
-            "VendorName\\Skeleton\\": "src/",
-            "VendorName\\Skeleton\\Database\\Factories\\": "database/factories/"
+            "Iglebekk\\Mdviewedit\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "VendorName\\Skeleton\\Tests\\": "tests/",
-            "Workbench\\App\\": "workbench/app/"
+            "Iglebekk\\Mdviewedit\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -63,11 +58,8 @@
     "extra": {
         "laravel": {
             "providers": [
-                "VendorName\\Skeleton\\SkeletonServiceProvider"
-            ],
-            "aliases": {
-                "Skeleton": "VendorName\\Skeleton\\Facades\\Skeleton"
-            }
+                "Iglebekk\\Mdviewedit\\MdvieweditServiceProvider"
+            ]
         }
     },
     "minimum-stability": "dev",

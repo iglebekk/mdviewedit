@@ -1,0 +1,64 @@
+@import "tailwindcss/theme" prefix(mdv);
+@import "tailwindcss/utilities" prefix(mdv);
+
+@source "../views/components/*.blade.php";
+
+.mdv-editor [hidden] { display: none !important; }
+
+.mdv-editor {
+    @apply mdv:rounded-lg mdv:border mdv:border-slate-300 mdv:bg-white mdv:text-slate-900;
+}
+
+.mdv-toolbar {
+    @apply mdv:flex mdv:flex-wrap mdv:items-center mdv:justify-between mdv:gap-2 mdv:border-b mdv:border-slate-200 mdv:bg-slate-50 mdv:p-2;
+}
+
+.mdv-tools {
+    @apply mdv:flex mdv:flex-wrap mdv:gap-1;
+}
+
+.mdv-tools button, .mdv-mode {
+    @apply mdv:rounded mdv:px-2 mdv:py-1 mdv:text-sm mdv:hover:bg-slate-200 mdv:focus-visible:outline-2 mdv:focus-visible:outline-blue-600;
+}
+
+.mdv-tools button[aria-pressed="true"] {
+    @apply mdv:bg-slate-800 mdv:text-white;
+}
+
+.mdv-rich, .mdv-source {
+    @apply mdv:min-h-32 mdv:w-full mdv:p-3 mdv:text-sm mdv:leading-6 mdv:outline-none;
+}
+
+.mdv-rich .ProseMirror {
+    @apply mdv:min-h-32 mdv:outline-none;
+}
+
+.mdv-source {
+    @apply mdv:resize-y mdv:font-mono;
+}
+
+.mdv-warning {
+    @apply mdv:border-t mdv:border-amber-200 mdv:bg-amber-50 mdv:p-2 mdv:text-sm mdv:text-amber-900;
+}
+
+.mdv-viewer {
+    @apply mdv:text-sm mdv:leading-6;
+}
+
+.mdv-viewer h1 { @apply mdv:my-3 mdv:text-3xl mdv:font-semibold; }
+.mdv-viewer h2 { @apply mdv:my-3 mdv:text-2xl mdv:font-semibold; }
+.mdv-viewer h3 { @apply mdv:my-2 mdv:text-xl mdv:font-semibold; }
+.mdv-viewer h4 { @apply mdv:my-2 mdv:text-lg mdv:font-semibold; }
+.mdv-viewer h5 { @apply mdv:my-2 mdv:text-base mdv:font-semibold; }
+.mdv-viewer h6 { @apply mdv:my-2 mdv:text-sm mdv:font-semibold; }
+.mdv-viewer p { @apply mdv:my-2; }
+.mdv-viewer ul { @apply mdv:my-2 mdv:list-disc mdv:pl-5; }
+.mdv-viewer ol { @apply mdv:my-2 mdv:list-decimal mdv:pl-5; }
+.mdv-viewer blockquote { @apply mdv:my-2 mdv:border-l-2 mdv:border-slate-300 mdv:pl-3; }
+.mdv-viewer a { @apply mdv:text-blue-700 mdv:underline; }
+.mdv-viewer code { @apply mdv:rounded mdv:bg-slate-100 mdv:px-1; }
+.mdv-viewer pre { @apply mdv:my-2 mdv:overflow-x-auto mdv:rounded mdv:bg-slate-900 mdv:p-3 mdv:text-white; }
+.mdv-viewer pre code { @apply mdv:bg-transparent mdv:p-0 mdv:text-inherit; }
+.mdv-viewer table { @apply mdv:my-2 mdv:w-full mdv:border-collapse; }
+.mdv-viewer th, .mdv-viewer td { @apply mdv:border mdv:border-slate-300 mdv:p-2 mdv:text-left; }
+.mdv-viewer th { @apply mdv:bg-slate-50 mdv:font-semibold; }

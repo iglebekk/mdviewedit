@@ -8,6 +8,13 @@ on:
       - 'phpunit.xml.dist'
       - 'composer.json'
       - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'resources/js/**'
+      - 'resources/css/**'
+      - 'resources/dist/**'
+      - 'tests/*.mjs'
+      - 'vite.config.js'
   pull_request:
     paths:
       - '**.php'
@@ -15,12 +22,32 @@ on:
       - 'phpunit.xml.dist'
       - 'composer.json'
       - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'resources/js/**'
+      - 'resources/css/**'
+      - 'resources/dist/**'
+      - 'tests/*.mjs'
+      - 'vite.config.js'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: git diff --exit-code -- resources/dist
+
   test:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
